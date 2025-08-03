@@ -1,0 +1,38 @@
+@model T.ViewModels.LoginVM
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+        <div class="card shadow-sm-sm mb-4">
+            <div class="card-header bg-white py-3 text-center">
+                <h4 class="card-title text-navy mb-0">Login to Your Account</h4>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-4"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="name@example.com" />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                        <span asp-validation-for="Password" class="field-validation-error"></span>
+                    </div>
+                    <div class="d-grid">
+                         <input type="submit" value="Login" class="btn btn-primary btn-lg" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

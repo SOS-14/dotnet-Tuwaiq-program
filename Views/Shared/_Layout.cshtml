@@ -1,0 +1,109 @@
+﻿@{
+    // Use a default title if none is provided
+    var pageTitle = ViewData["Title"]?.ToString();
+    if (string.IsNullOrEmpty(pageTitle))
+    {
+        pageTitle = "Hosbital";
+    }
+    else
+    {
+        pageTitle += " - Hosbital";
+    }
+}
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Include Classic Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ClinicDM.styles.css" asp-append-version="true" />
+    <!-- Favicon can be added here -->
+</head>
+
+<body class="d-flex flex-column h-100 bg-soft-white">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm-sm">
+            <div class="container-xl px-3 px-xl-5">
+                <a class="navbar-brand d-flex align-items-center fw-bold text-navy" asp-area="" asp-controller="Home"
+                    asp-action="Index">
+                    <!-- Simplified, elegant icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor"
+                        class="bi bi-plus-circle me-2 text-teal" viewBox="0 0 16 16">
+                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                        <path
+                            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                    </svg>
+                    <span class="brand-text">Hosbital</span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-flex justify-content-between align-items-lg-center">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item mx-lg-1">
+                            <a class="nav-link px-3 py-2 px-lg-2 py-lg-3 nav-link-transition" asp-area=""
+                                asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item mx-lg-1">
+                            <a class="nav-link px-3 py-2 px-lg-2 py-lg-3 nav-link-transition" asp-area=""
+                                asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        <li class="nav-item mx-lg-1">
+                            <a class="nav-link px-3 py-2 px-lg-2 py-lg-3 nav-link-transition" asp-controller="Home"
+                                asp-action="About">About</a>
+                        </li>
+                        <li class="nav-item mx-lg-1">
+                            <a class="nav-link px-3 py-2 px-lg-2 py-lg-3 nav-link-transition" asp-controller="Patients"
+                                asp-action="Index">Patients</a>
+                        </li>
+                        <li class="nav-item mx-lg-1">
+                            <a class="nav-link px-3 py-2 px-lg-2 py-lg-3 nav-link-transition" asp-controller="Doctor"
+                                asp-action="Index">Doctors</a>
+                        </li>
+                        @if (User.IsInRole(T.Hlpers.Enums.AppRoles.Admin.ToString()))
+                        {
+                            <li class="nav-item mx-lg-1">
+                                <a class="nav-link px-3 py-2 px-lg-2 py-lg-3 nav-link-transition" asp-controller="Auth"
+                                    asp-action="Users">Users</a>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPatial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-shrink-0 main-content-wrapper">
+        <div class="container-xl px-3 px-xl-5 py-4 py-xl-5">
+            <div class="card main-content-card shadow-sm-sm">
+                <div class="card-body p-4 p-lg-5">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-white border-top">
+        <div class="container-xl px-3 px-xl-5 text-center text-muted small">
+            &copy; 2025 - Hosbital - <a class="text-reset text-decoration-none footer-link" asp-area=""
+                asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>
